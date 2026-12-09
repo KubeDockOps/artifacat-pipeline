@@ -1,4 +1,5 @@
 name: Build and Test Pipeline
+
 on:
   push:
     branches:
@@ -10,28 +11,27 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
+      - name: Checkout the repository
         uses: actions/checkout@v4
-
       - name: Create build output
         run: mkdir -p dist
+      - name: Echo 
         run: echo "1.0.0" > dist/version.txt
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload artifact
+        uses: actions/upload-artifact
         with:
           name: app-build
   test:
-    needs: build
+    needs: build 
     runs-on: ubuntu-latest
+
     steps:
-      - name: checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download  
-        uses: actions/download-artifact@v4
+      - name: Download  artifact
+        uses: actions/download-artifact
         with:
           name: app-build
-     - name: Verify
-       run: cat dist/version.txt
-
-
+      - name: Verify artifact 
+        run: cat dist/version.txt
