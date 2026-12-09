@@ -34,5 +34,6 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: app-build
+          path: dist/
       - name: Verify artifact 
         run: cat dist/version.txt
